@@ -17,6 +17,7 @@ namespace DynamicEventTracker
         private Texture2D _iconTexture;
         private CornerIcon _cornerIcon;
         private MainWindow _window;
+        private HudPopup _popup;
 
         protected override Task LoadAsync()
         {
@@ -26,6 +27,11 @@ namespace DynamicEventTracker
                 Parent = GameService.Graphics.SpriteScreen
             };
             _window = new MainWindow();
+            _popup = new HudPopup
+            {
+                Location = new Microsoft.Xna.Framework.Point(20,200),
+                Parent = GameService.Graphics.SpriteScreen
+            };
 
             _cornerIcon.Click += (sender, e) => _window.ToggleWindow();
 
@@ -34,6 +40,7 @@ namespace DynamicEventTracker
 
         protected override void Unload()
         {
+            _popup?.Dispose();
             _window?.Dispose();
             _cornerIcon?.Dispose();
             _iconTexture?.Dispose();
