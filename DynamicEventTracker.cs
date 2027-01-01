@@ -16,6 +16,7 @@ namespace DynamicEventTracker
 
         private Texture2D _iconTexture;
         private CornerIcon _cornerIcon;
+        private MainWindow _window;
 
         protected override Task LoadAsync()
         {
@@ -24,15 +25,16 @@ namespace DynamicEventTracker
             {
                 Parent = GameService.Graphics.SpriteScreen
             };
+            _window = new MainWindow();
 
-            _cornerIcon.Click += (sender, e) =>
-                ScreenNotification.ShowNotification("Hello Tyria");
+            _cornerIcon.Click += (sender, e) => _window.ToggleWindow();
 
             return Task.CompletedTask;
          }
 
         protected override void Unload()
         {
+            _window?.Dispose();
             _cornerIcon?.Dispose();
             _iconTexture?.Dispose();
         }
