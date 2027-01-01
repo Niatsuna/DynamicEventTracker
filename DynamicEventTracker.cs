@@ -3,6 +3,8 @@ using Blish_HUD.Modules;
 using System.Threading.Tasks;
 using Blish_HUD;
 using Blish_HUD.Controls;
+using Microsoft.Xna.Framework;
+using Blish_HUD.Settings;
 using Microsoft.Xna.Framework.Graphics;
 
 namespace DynamicEventTracker
@@ -18,6 +20,8 @@ namespace DynamicEventTracker
         private CornerIcon _cornerIcon;
         private MainWindow _window;
         private HudPopup _popup;
+        private SettingEntry<int> _popupX;
+        private SettingEntry<int> _popupY;
 
         protected override Task LoadAsync()
         {
@@ -29,8 +33,13 @@ namespace DynamicEventTracker
             _window = new MainWindow();
             _popup = new HudPopup
             {
-                Location = new Microsoft.Xna.Framework.Point(20,200),
+                Location = new Point(_popupX.Value, _popupY.Value),
                 Parent = GameService.Graphics.SpriteScreen
+            };
+            _popup.Dropped += position =>
+            {
+                _popupX.Value = position.X;
+                _popupY.Value = position.Y;
             };
 
             _cornerIcon.Click += (sender, e) => _window.ToggleWindow();
@@ -44,6 +53,13 @@ namespace DynamicEventTracker
             _window?.Dispose();
             _cornerIcon?.Dispose();
             _iconTexture?.Dispose();
+        }
+
+        protected override void DefineSettings(SettingCollection settings)
+        {
+            var hidden = settings.AddSubCollection("internal", false);
+            _popupX = hidden.DefineSetting("popupX", 20);
+            _popupY = hidden.DefineSetting("popupY", 200);
         }
     }
 }

@@ -3,11 +3,13 @@ using Blish_HUD.Controls;
 using Blish_HUD.Input;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace DynamicEventTracker
 {
     internal class HudPopup : Control
     {
+        public event Action<Point> Dropped;
         private bool _dragging;
         private Point _grabOffset;
 
@@ -26,7 +28,9 @@ namespace DynamicEventTracker
 
         private void OnMouseReleased(object sender, MouseEventArgs e)
         {
+            if (!_dragging) return; // click not on popup
             _dragging = false;
+            Dropped?.Invoke(Location);
         }
 
         public override void DoUpdate(GameTime gameTime)
